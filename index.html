@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>São Paulo - O Livro da Cidade</title>
+    <!-- Estilos Customizados -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Biblioteca Page-Flip (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- Cabeçalho Idêntico -->
+    <header class="site-header">
+        <div class="logo">SP Digital</div>
+        <nav class="nav-menu">
+            <button onclick="goToPage(0)">Capa</button>
+            <button onclick="goToPage(1)">História</button>
+            <button onclick="goToPage(2)">Pontos Turísticos</button>
+            <button onclick="goToPage(3)">Quem Somos</button>
+        </nav>
+    </header>
+
+    <!-- Container do Livro -->
+    <main class="book-container">
+        <div id="flipbook" class="flipbook">
+            
+            <!-- Página 1: Capa (Centralizada) -->
+            <div class="page page-cover">
+                <div class="page-content">
+                    <h1>São Paulo</h1>
+                    <h3>A Terra da Garoa em Páginas</h3>
+                    <p class="instruction">Arraste para o lado ou use o menu para folhear 📖</p>
+                </div>
+            </div>
+
+            <!-- Página 2: História -->
+            <div class="page">
+                <div class="page-content">
+                    <h2>Nossa História</h2>
+                    <p>Fundada em 25 de janeiro de 1554 por padres jesuítas, a cidade nasceu em torno do Pátio do Colégio. Ao longo dos séculos, transformou-se de uma vila modesta em um polo econômico global, impulsionada pelo ciclo do café e pela industrialização no século XX.</p>
+                </div>
+            </div>
+
+            <!-- Página 3: Pontos Turísticos -->
+            <div class="page">
+                <div class="page-content">
+                    <h2>Pontos Turísticos</h2>
+                    <ul>
+                        <li><strong>Avenida Paulista:</strong> O coração financeiro e cultural.</li>
+                        <li><strong>Parque Ibirapuera:</strong> O oásis verde da metrópole.</li>
+                        <li><strong>Mercado Municipal:</strong> Famoso pelo sanduíche de mortadela e frutas exóticas.</li>
+                        <li><strong>MASP:</strong> Arquitetura icônica e acervo artístico incomparável.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Página 4: Quem Somos -->
+            <div class="page page-back-cover">
+                <div class="page-content">
+                    <h2>Quem Somos</h2>
+                    <p>Olá! Sou técnico em informática e desenvolvedor. Minha trajetória profissional é focada em resolver problemas complexos de hardware, manutenção de computadores e no desenvolvimento de soluções digitais acessíveis.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Rodapé Padrão -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Guia São Paulo Digital. Desenvolvido para fins educacionais.</p>
+    </footer>
+
+    <!-- Script de Inicialização Ajustado -->
+    <script>
+        let pageFlip;
+        
+        document.addEventListener("DOMContentLoaded", function() {
+            const htmlElement = document.getElementById("flipbook");
+            
+            pageFlip = new St.PageFlip(htmlElement, {
+                width: 450,          // Largura ideal de cada folha
+                height: 550,         // Altura ideal de cada folha
+                size: "fixed",       // Mantém a proporção correta na tela
+                minWidth: 310,
+                minHeight: 400,
+                drawShadow: true,
+                showCover: true,     // Corrige o bug da capa, deixando-a centralizada sozinha
+                usePortrait: window.innerWidth < 1024 // Entra em modo celular/tablet automaticamente
+            });
+
+            pageFlip.loadFromHTML(document.querySelectorAll(".page"));
+        });
+
+        // Controle do Menu superior
+        function goToPage(pageIndex) {
+            if (pageFlip) {
+                pageFlip.turnToPage(pageIndex);
+            }
+        }
+    </script>
+</body>
+</html>
